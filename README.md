@@ -28,6 +28,14 @@ Klik link di bawah untuk mengakses website:
 
 ![Jurnal trading aplikasi XAU Market Pro](docs/screenshots/Screenshot%202026-11-29%20131316.png)
 
+**Demo trading (sandbox)**
+
+Halaman ini memungkinkan pengunjung berlatih membeli dan menjual XAUUSD secara virtual tanpa login. Saldo dan transaksi bersifat simulasi; tidak ada order yang dikirim ke bursa atau sistem pembayaran.
+
+![Demo trading sandbox XAU Market Pro dengan saldo virtual](docs/screenshots/Screenshot%202026-11-29%20132758.png)
+
+> Screenshot ini menunjukkan fitur sandbox publik, bukan akun login demo. Kredensial akun demo untuk peran Admin, Trader, dan Guest tercantum di bagian [Akun demo](#akun-demo).
+
 > Data pasar pada aplikasi ini masih berupa simulasi. Jangan memasukkan informasi pribadi atau data sensitif.
 
 ## Daftar isi
