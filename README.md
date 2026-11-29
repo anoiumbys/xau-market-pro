@@ -10,14 +10,29 @@ Aplikasi web untuk memantau pasar emas (XAU/USD): dashboard, chart TradingView, 
 
 ## Demo publik
 
-klik link dibawah untuk mengakses website :
+Klik link di bawah untuk mengakses website:
 
 **https://backend-autumn-grove-6913.fly.dev/**
+
+### Tampilan aplikasi
+
+**Dashboard**
+
+![Dashboard aplikasi XAU Market Pro](docs/screenshots/Screenshot%202026-11-29%20131250.png)
+
+**Chart XAUUSD**
+
+![Chart XAUUSD aplikasi XAU Market Pro](docs/screenshots/Screenshot%202026-11-29%20131303.png)
+
+**Jurnal trading**
+
+![Jurnal trading aplikasi XAU Market Pro](docs/screenshots/Screenshot%202026-11-29%20131316.png)
 
 > Data pasar pada aplikasi ini masih berupa simulasi. Jangan memasukkan informasi pribadi atau data sensitif.
 
 ## Daftar isi
 
+- [Demo publik](#demo-publik)
 - [Fitur](#fitur)
 - [Status dan keterbatasan](#status-dan-keterbatasan)
 - [Tech stack](#tech-stack)
@@ -50,12 +65,12 @@ Daftar lengkap endpoint ada di [`backend/routes/api.php`](backend/routes/api.php
 
 Bagian ini sengaja ditulis jujur agar sesuai dengan kode yang ada.
 
-- **Harga pasar adalah data simulasi.** `MarketDataService::fetchFromExternal()` membangkitkan harga acak di sekitar nilai dasar, belum terhubung ke penyedia data pasar sungguhan. Price alert dan jurnal menggunakan data simulasi tersebut.
+- **Harga pasar adalah data simulasi.** `MarketDataService::fetchFromExternal()` membangkitkan harga acak di sekitar nilai dasar, belum terhubung ke penyedia data pasar sungguhan. Price alert dan fitur terkait menggunakan data simulasi tersebut.
 - **WebSocket real-time belum aktif.** Class event broadcast dan konfigurasinya sudah disiapkan, tetapi paket server WebSocket belum terpasang dan frontend belum punya client WebSocket. Frontend memperbarui data melalui interval HTTP.
-- **Batas paket belum dipaksakan.** Batas Basic (3 alert, tanpa ekspor) sudah didefinisikan dan ditampilkan di data langganan, tetapi belum divalidasi saat alert dibuat. Yang sudah dijaga middleware adalah jenis laporan lanjutan.
+- **Batas paket belum dipaksakan.** Batas Basic (3 alert, tanpa ekspor) sudah didefinisikan dan ditampilkan di data langganan, tetapi belum divalidasi saat alert dibuat. Laporan lanjutan dijaga middleware `CheckSubscription`.
 - **Dokumentasi OpenAPI/Swagger belum tersedia.** Gunakan `backend/routes/api.php` sebagai acuan endpoint.
 - **Tes backend masih minim** (baru tes contoh bawaan Laravel). Frontend punya 34 tes unit.
-- **Aplikasi sudah dideploy secara publik.** Deployment saat ini menggunakan Fly.io dan SQLite pada volume persisten.
+- **Aplikasi sudah dideploy secara publik** di Fly.io menggunakan SQLite pada volume persisten.
 
 ## Tech stack
 
@@ -78,6 +93,7 @@ xau-market-pro/
 │   └── src/            # pages, components, hooks, stores, api, locales
 ├── contracts/          # tipe TypeScript bersama
 ├── docker/             # Dockerfile PHP, konfigurasi Nginx, entrypoint
+├── docs/screenshots/   # screenshot aplikasi
 ├── .github/workflows/  # ci.yml, deploy.yml, release.yml
 └── docker-compose.yml
 ```
@@ -195,20 +211,6 @@ Kualitas kode otomatis dicek oleh CI: Laravel Pint (backend), ESLint, `tsc` dan 
 - `ci.yml`: berjalan di setiap push dan pull request ke `main` / `develop`. Isinya Pint, tes backend, ESLint + TypeScript + Prettier, tes frontend, build frontend, build image Docker, dan audit keamanan.
 - `deploy.yml`: template deploy via SSH, dijalankan manual (`workflow_dispatch`) dan membutuhkan secrets server.
 - `release.yml`: membuat rilis saat tag `v*` di-push atau dijalankan manual.
-
-<!--
-## Tampilan aplikasi
-
-Hapus tanda komentar bagian ini setelah file gambar ditambahkan ke docs/screenshots/
-
-| Dashboard | Chart |
-| --- | --- |
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Chart](docs/screenshots/chart.png) |
-
-| Jurnal | Panel admin |
-| --- | --- |
-| ![Jurnal](docs/screenshots/journal.png) | ![Admin](docs/screenshots/admin.png) |
--->
 
 ## Lisensi
 
